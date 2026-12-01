@@ -29,10 +29,8 @@ jobs:
           cp index.html main.js scene.js style.css three.module.js _site/
           touch _site/.nojekyll
 
-      - name: Enable Pages
+      - name: Configure Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - name: Upload
         uses: actions/upload-pages-artifact@v3
