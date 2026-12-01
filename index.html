@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Презентация</title>
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg"><div class="l"></div><div class="l"></div></div>
+<canvas id="gl"></canvas>
+<main id="slides"></main>
+<div id="wipe"></div>
+<div id="ui">
+  <div id="prog"><i></i></div>
+  <button id="prev" aria-label="Назад">&#8249;</button>
+  <div id="count">01 / 20</div>
+  <button id="next" aria-label="Вперёд">&#8250;</button>
+  <button id="fs" aria-label="Полный экран">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+  </button>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
