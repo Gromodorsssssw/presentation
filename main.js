@@ -68,6 +68,7 @@ const S = [
     <div class="panel plain"><div class="badge">Экономика Казахстана</div>
     <h1>Монетарная <span>политика</span> в РК</h1>
     <div class="sub">Как Нацбанк держит цены и тенге в форме</div>
+    <div class="credit-slot" data-size="30"></div>
     <div class="hint">Листайте &rarr; или свайп</div></div>` },
   /* 2 */ { side: 'center', p: P(0, 0.2, 0.08, 34, 0, -0.3), html: `
     <div class="panel"><h2>О чём <u>поговорим</u></h2>
@@ -173,6 +174,7 @@ const S = [
   /* 20 */ { side: 'center', p: P(0, 0.1, 0.12, 36, 0, -0.34), w: 0, html: `
     <div class="panel"><h1>Спасибо!</h1>
     <div class="sub">Вопросы?</div>
+    <div class="credit-slot center" data-size="34"></div>
     <div class="row">${pola('steppe', 'Великая степь', -5)}${pola('baiterek', 'Астана', 3)}${pola('coin', 'Тенге', -3)}</div>
     <p class="note" style="display:inline-block;margin-top:1em;font-size:.75em">Данные округлены; источники: НБРК, БНС РК.</p></div>` }
 ];
@@ -195,6 +197,52 @@ const els = S.map(s => {
 
 const wipeEl = $('#wipe');
 for (let i = 0; i < 3; i++) wipeEl.appendChild(document.createElement('i'));
+
+/* ---------- имена авторов: рисуем картинкой, в разметке текста нет ---------- */
+const CRED = [
+  '\u0423\u0447\u0438\u0442\u0435\u043B\u044C: \u0410\u0439\u0436\u0430\u043D\u0430 \u0410\u0431\u0438\u043B\u0430\u0445\u0430\u0442\u043A\u044B\u0437\u044B',
+  '\u0423\u0447\u0435\u043D\u0438\u043A: \u0425\u0430\u043F\u0430\u0440\u043E\u0432 \u041C\u0443\u0445\u0430\u043C\u043C\u0430\u0434'
+];
+
+function drawCredit(slot) {
+  const fs = Number(slot.dataset.size) || 30;
+  const colors = ['#ffffff', '#ffd23f'];
+  const font = s => '900 ' + s + 'px Rubik, "Trebuchet MS", sans-serif';
+  const canvas = document.createElement('canvas');
+  canvas.className = 'credit';
+  const g = canvas.getContext('2d');
+  slot.replaceChildren(canvas);
+
+  const sizes = CRED.map((t, i) => fs * (i ? 0.82 : 1));
+  let w = 0;
+  sizes.forEach((s, i) => { g.font = font(s); w = Math.max(w, g.measureText(CRED[i]).width); });
+  const lh = fs * 1.42, padX = fs * 0.55, padY = fs * 0.38;
+  const W = Math.ceil(w + padX * 2), H = Math.ceil(lh * CRED.length + padY * 2);
+  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
+  canvas.style.width = W + 'px';
+
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, W, H);
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.lineJoin = 'round';
+  CRED.forEach((t, i) => {
+    g.font = font(sizes[i]);
+    const y = padY + lh * i + lh / 2;
+    g.lineWidth = sizes[i] * 0.26;
+    g.strokeStyle = '#1b1340';
+    g.strokeText(t, W / 2, y);
+    g.fillStyle = colors[i];
+    g.fillText(t, W / 2, y);
+  });
+}
+
+function drawCredits() { document.querySelectorAll('.credit-slot').forEach(drawCredit); }
+drawCredits();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawCredits);
+
 
 /* ---------- 3D ---------- */
 let stage = null;

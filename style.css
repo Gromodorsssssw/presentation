@@ -183,3 +183,9 @@ li strong, p strong { background: linear-gradient(transparent 60%, rgba(255,210,
 @keyframes leave { to { opacity: 0; transform: translateY(-60px) scale(.7) rotate(6deg); } }
 .art text { stroke: none; font-family: Rubik, 'Trebuchet MS', sans-serif; font-weight: 900; }
 .panel > .corner .pola { margin: 0; }
+
+
+/* имена авторов — только картинкой */
+.credit-slot { margin: .55em 0 .2em; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; pointer-events: none; }
+.credit-slot.center { display: flex; justify-content: center; }
+.credit { display: block; max-width: 100%; height: auto; -webkit-user-drag: none; }
